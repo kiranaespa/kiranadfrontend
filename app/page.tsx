@@ -2,63 +2,54 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    // Container Utama: Gradasi dari warna header (#d1cdc7) ke cream (#fff9f0)
+    <div className="min-h-screen w-full bg-gradient-to-b from-[#d1cdc7] via-[#ebe7e1] to-[#fff9f0] text-[#4a3b3b] font-sans selection:bg-[#e68e8e] selection:text-white">
+
+      {/* Main Content */}
+      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-8 py-12 lg:grid-cols-2 lg:py-20">
+        
+        {/* Left Column: Text Content */}
+        <div className="relative flex flex-col gap-8">
+            {/* Decorative Sparkles (Ikon Bintang) */}
+            <div className="absolute -top-16 left-1/2 text-[#dfaec1] text-5xl animate-pulse">✦</div>
+            <div className="absolute top-10 right-20 text-[#d48c8c] text-2xl">✦</div>
+
+          <h1 className="font-serif text-6xl md:text-7xl font-medium leading-[1.1] text-[#3d2b2b] tracking-tight">
+            HI! I'm Kirana,<br /> 
+            <span className="text-[#d98888]">from class fullstack</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="max-w-md text-base leading-relaxed text-[#4a3b3b]/80 border-l-2 border-[#d98888]/30 pl-6">
+            I am a passionate fullstack developer with a knack for creating beautiful and functional web applications. Welcome to my personal website.
           </p>
+
+          <div className="mt-4 flex items-center gap-6">
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+
+        {/* Right Column: Image Composition */}
+        <div className="relative flex justify-center lg:justify-end">
+            
+          {/* Frame Melengkung (Pink Background) */}
+          <div className="relative h-[480px] w-[360px] overflow-hidden rounded-[4rem] rounded-tr-[140px] bg-[#ffc2c7] shadow-2xl transition-transform duration-500 hover:rotate-2">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/kirana.jpg" 
+              alt="Kirana Profile"
+              fill
+              className="object-cover object-center mix-blend-multiply opacity-95"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Sisi Kanan: Titik Warna Estetik */}
+          <div className="absolute -right-16 top-1/2 flex -translate-y-1/2 flex-col gap-4">
+            <div className="h-4 w-4 rounded-full bg-[#ebd1c3] shadow-inner"></div>
+            <div className="h-4 w-4 rounded-full bg-[#d98888] shadow-inner"></div>
+            <div className="h-4 w-4 rounded-full bg-[#3d2b2b] shadow-inner"></div>
+          </div>
+
         </div>
+
       </main>
     </div>
   );

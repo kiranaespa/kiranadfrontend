@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
+/* =====================
+   ROOT COLOR VARIABLES (Femine Palette)
+   ===================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warna latar krem lembut sesuai contoh */
+  --background: #fff9f0; 
+  /* Warna teks cokelat tua agar kontrasnya lembut */
+  --foreground: #3d2b2b; 
+
+  /* Pink utama untuk tombol dan highlight */
+  --primary: #d98888; 
+  /* Pink muda untuk elemen dekoratif/blob */
+  --primary-soft: #ffc2c7;
+  /* Aksen pink keunguan untuk ikon sparkle/bintang */
+  --accent: #dfaec1;
+  /* Warna selotip transparan */
+  --tape: rgba(255, 255, 255, 0.4);
 }
 
+/* =====================
+   TAILWIND THEME BINDING
+   ===================== */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-tape: var(--tape);
+
+  /* Menambahkan font serif untuk judul yang elegan */
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", var(--font-geist-sans);
 }
 
+/* =====================
+   GLOBAL BODY STYLE
+   ===================== */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  /* Memastikan transisi warna halus */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Utilitas tambahan untuk judul bergaya serif */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* =====================
+   DARK MODE (OPTIONAL)
+   Untuk tema ini, biasanya dark mode menggunakan cokelat yang sangat tua
+   ===================== */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* globals.css */
+:root {
+  /* Ganti kode hex ini untuk mengubah warna latar belakang seluruh web */
+  --background: #f0dff2; /* Warna krem lembut seperti di contoh */
+  --foreground: #3d2b2b; /* Warna teks cokelat tua */
+  
+  --primary: #d98888;    /* Warna pink untuk tombol */
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
 }
